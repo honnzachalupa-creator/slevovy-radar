@@ -1,0 +1,34 @@
+name: Denni aktualizace slev
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # Spustí se každý den ve 3:00 ráno
+  workflow_dispatch: # Umožňuje spustit skript ručně tlačítkem v GitHubu
+
+jobs:
+  run-scraper:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Stazeni repozitare
+        uses: actions/checkout@v3
+
+      - name: Nastaveni Pythonu
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Instalace knihoven
+        run: pip install pandas requests
+
+      - name: Spusteni scraperu
+        run: python scraper.py
+
+      - name: Automaticke ulozene dat do GitHubu
+        run: |
+          git config --global user.name "GitHub Action Bot"
+          git config --global user.email "bot@github.com"
+          git add data.csv
+          git commit -m "Automatická aktualizace slev [skip ci]" || exit 0
+          git push

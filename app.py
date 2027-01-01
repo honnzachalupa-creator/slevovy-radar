@@ -10,9 +10,9 @@ st.markdown("Aplikace sleduje největší slevy **větší než 30 %** napříč
 # Funkce pro načtení dat (napojení na Google Tabulku nebo výchozí data)
 @st.cache_data(ttl=600) # Data se ukládají do paměti na 10 minut, ať je aplikaci svižná
 def nacti_data():
-    # Sem později vložite odkaz na CSV export z vaší Google Tabulky, např.:
-    # url = "https://docs.google.com/spreadsheets/d/1gb19fJwZKK27hvE_hxHZ6IPrrOQGypq3NWsOfMf9G4Y/export?format=csv"
-    # return pd.read_csv(url)
+     Sem později vložite odkaz na CSV export z vaší Google Tabulky, např.:
+     url = "https://docs.google.com/spreadsheets/d/1gb19fJwZKK27hvE_hxHZ6IPrrOQGypq3NWsOfMf9G4Y/export?format=csv"
+     return pd.read_csv(url)
 
 try:
     df = nacti_data()

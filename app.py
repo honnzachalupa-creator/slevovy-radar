@@ -13,16 +13,6 @@ def nacti_data():
     # Sem později vložite odkaz na CSV export z vaší Google Tabulky, např.:
     # url = "https://docs.google.com/spreadsheets/d/1gb19fJwZKK27hvE_hxHZ6IPrrOQGypq3NWsOfMf9G4Y/export?format=csv"
     # return pd.read_csv(url)
-    
-    # Prozatím zde máme připravená testovací data:
-    data_z_eshopu = [
-        {"eshop": "Answear", "nazev": "Tričko Tommy Hilfiger Slim Fit", "zacka": "Tommy Hilfiger", "puvodni_cena": 1599, "aktualni_cena": 799},
-        {"eshop": "About You", "nazev": "Pánská mikina TH Corporate", "zacka": "TOMMY HILFIGER", "puvodni_cena": 2999, "aktualni_cena": 1499},
-        {"eshop": "Zalando", "nazev": "Dámská kabelka Core", "zacka": "Tommy Hilfiger", "puvodni_cena": 3499, "aktualni_cena": 2799},
-        {"eshop": "About You", "nazev": "Tepláky Tommy Hilfiger", "zacka": "tommy hilfiger", "puvodni_cena": 2299, "aktualni_cena": 919}, 
-        {"eshop": "Zalando", "nazev": "Kšiltovka Essential TH", "zacka": "Tommy Hilfiger", "puvodni_cena": 1199, "aktualni_cena": 899}
-    ]
-    return pd.DataFrame(data_z_eshopu)
 
 try:
     df = nacti_data()
